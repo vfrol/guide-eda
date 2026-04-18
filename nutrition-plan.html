@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>План питания на 7 дней</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F5F0E8;
+      --card: #FFFFFF;
+      --card-inner: #FBF7F2;
+      --accent: #C8845A;
+      --accent-light: #EDD9C7;
+      --accent-soft: #F7EDE3;
+      --text-dark: #2A2118;
+      --text-mid: #6B5B4E;
+      --text-soft: #A08878;
+      --border: #EDE4DA;
+      --shadow: 0 2px 20px rgba(90, 60, 30, 0.08);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* ─────────────────── HEADER ─────────────────── */
+    .header {
+      background: linear-gradient(150deg, #FFF8F0 0%, #FAEADE 50%, #F2E0CC 100%);
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(200,132,90,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: -30px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(200,132,90,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .header-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(200,132,90,0.2);
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+
+    .header-dot {
+      width: 4px; height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* ─────────────────── SECTION LABEL ─────────────────── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─────────────────── CARDS ─────────────────── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─────────────────── HOW TO USE ─────────────────── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tip {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .tip-icon { font-size: 24px; margin-bottom: 6px; }
+
+    .tip-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      line-height: 1.3;
+    }
+
+    /* ─────────────────── CONTAINERS ─────────────────── */
+    .container-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .person-card {
+      background: var(--card-inner);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .person-icon {
+      font-size: 26px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .portion-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .portion-row:last-child { border-bottom: none; }
+
+    .portion-meal {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .portion-weight {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* ─────────────────── DAY BLOCK ─────────────────── */
+    .day-section { margin-bottom: 12px; }
+
+    .day-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .day-header {
+      background: linear-gradient(135deg, #FDF0E0, #FAE5CC);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .day-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .day-tag {
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .day-meals { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* ─────────────────── MEAL CARD ─────────────────── */
+    .meal-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .meal-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--accent-light);
+    }
+
+    .meal-body { padding: 14px 16px 16px; }
+
+    .meal-type-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .meal-type-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .meal-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    /* Ingredient grid (Day 1-2 breakfast) */
+    .ing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ing-box {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+
+    .ing-person { font-size: 18px; margin-bottom: 5px; }
+
+    .ing-list {
+      list-style: none;
+    }
+    .ing-list li {
+      font-size: 12.5px;
+      color: var(--text-mid);
+      padding: 2px 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ing-list li::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Portion pill */
+    .portion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+    }
+
+    .portion-pill .sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    /* ─────────────────── КБЖУ ─────────────────── */
+    .kbju-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kbju-person {
+      background: var(--card-inner);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .kbju-icon { font-size: 26px; margin-bottom: 4px; }
+
+    .kbju-cal {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .kbju-cal-label {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .kbju-rows { text-align: left; }
+
+    .kbju-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .kbju-row:last-child { border-bottom: none; }
+
+    .kbju-label { font-size: 12px; color: var(--text-soft); }
+    .kbju-value { font-size: 12px; font-weight: 700; color: var(--text-dark); }
+
+    /* Macro bars */
+    .macro-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .macro-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent));
+    }
+
+    /* ─────────────────── SHOPPING ─────────────────── */
+    .shopping-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-inner);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .shop-check {
+      width: 18px; height: 18px;
+      border: 2px solid var(--accent-light);
+      border-radius: 5px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .shop-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      line-height: 1.2;
+    }
+
+    /* ─────────────────── FOOTER ─────────────────── */
+    .footer {
+      text-align: center;
+      padding: 20px 0 4px;
+      color: var(--text-soft);
+      font-size: 12px;
+    }
+    .footer-line { margin-top: 4px; }
+
+    /* ─────────────────── PRINT STYLES ─────────────────── */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+
+      .page {
+        max-width: 100% !important;
+        padding: 0 12px !important;
+      }
+
+      .card,
+      .meal-card,
+      .day-card {
+        box-shadow: none !important;
+        border: 1px solid #E0D8CF !important;
+      }
+
+      .day-section {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .day-section:first-of-type {
+        break-before: auto;
+        page-break-before: avoid;
+      }
+
+      .meal-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .header {
+        background: #FFF8F0 !important;
+        box-shadow: none !important;
+      }
+
+      .day-header {
+        background: #FFF3E6 !important;
+      }
+
+      @page {
+        margin: 16mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header">
+    <div class="header-badge">Нутрициология · 7 дней</div>
+    <h1>План питания<br>на 7 дней</h1>
+    <div class="header-sub">
+      1400 ккал
+      <div class="header-dot"></div>
+      1900 ккал
+      <div class="header-dot"></div>
+      Контейнерная система
+    </div>
+  </header>
+
+  <!-- ═══════════════ КАК ПОЛЬЗОВАТЬСЯ ═══════════════ -->
+  <div class="section-label">Инструкция</div>
+  <div class="card">
+    <div class="card-title">📋 Как пользоваться</div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon">🍳</div>
+        <div class="tip-text">Готовка<br>2 раза в неделю</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔄</div>
+        <div class="tip-text">Блюда<br>повторяются</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🥦</div>
+        <div class="tip-text">Можно<br>менять овощи</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">☕</div>
+        <div class="tip-text">Кофе и десерты<br>учтены</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ КОНТЕЙНЕРЫ ═══════════════ -->
+  <div class="section-label">Размеры порций</div>
+  <div class="card">
+    <div class="card-title">📦 Контейнеры</div>
+    <div class="container-grid">
+      <div class="person-card">
+        <div class="person-icon">👩</div>
+        <div class="portion-row">
+          <span class="portion-meal">Завтрак</span>
+          <span class="portion-weight">250–280 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Перекус</span>
+          <span class="portion-weight">250–300 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Обед</span>
+          <span class="portion-weight">280–320 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Десерт</span>
+          <span class="portion-weight">120–150 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Ужин</span>
+          <span class="portion-weight">250–300 г</span>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-icon">👨</div>
+        <div class="portion-row">
+          <span class="portion-meal">Завтрак</span>
+          <span class="portion-weight">350–400 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Перекус</span>
+          <span class="portion-weight">350–400 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Обед</span>
+          <span class="portion-weight">400–450 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Десерт</span>
+          <span class="portion-weight">150–200 г</span>
+        </div>
+        <div class="portion-row">
+          <span class="portion-meal">Ужин</span>
+          <span class="portion-weight">350–400 г</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ДЕНЬ 1–2 ═══════════════ -->
+  <div class="section-label">Первые 2 дня</div>
+  <div class="day-section">
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">День 1–2</span>
+        <span class="day-tag">4 приёма</span>
+      </div>
+      <div class="day-meals">
+
+        <!-- Breakfast: Сырники -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/syrniki.jpg"
+            alt="Сырники"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🍰</span>
+              <span class="meal-type-label">Завтрак</span>
+            </div>
+            <div class="meal-name">Сырники</div>
+            <div class="ing-grid">
+              <div class="ing-box">
+                <div class="ing-person">👩</div>
+                <ul class="ing-list">
+                  <li>творог 180 г</li>
+                  <li>яйцо 1 шт</li>
+                  <li>мука 30 г</li>
+                </ul>
+              </div>
+              <div class="ing-box">
+                <div class="ing-person">👨</div>
+                <ul class="ing-list">
+                  <li>творог 250 г</li>
+                  <li>яйца 2 шт</li>
+                  <li>мука 40 г</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Snack: Салат с курицей -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/chicken_salad.jpg"
+            alt="Салат с курицей"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🥗</span>
+              <span class="meal-type-label">Перекус</span>
+            </div>
+            <div class="meal-name">Салат с курицей</div>
+            <div class="portion-pill">
+              <span>👩 300 г</span>
+              <div class="sep"></div>
+              <span>👨 400 г</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lunch: Паста с креветками -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/shrimp_pasta.jpg"
+            alt="Паста с креветками"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🍝</span>
+              <span class="meal-type-label">Обед</span>
+            </div>
+            <div class="meal-name">Паста с креветками</div>
+            <div class="portion-pill">
+              <span>👩 280 г</span>
+              <div class="sep"></div>
+              <span>👨 380 г</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dinner: Рыба + овощи -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/fish_veg.jpg"
+            alt="Рыба с овощами"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🐟</span>
+              <span class="meal-type-label">Ужин</span>
+            </div>
+            <div class="meal-name">Рыба + овощи</div>
+            <div class="portion-pill">
+              <span>👩 280 г</span>
+              <div class="sep"></div>
+              <span>👨 380 г</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ДЕНЬ 3–4 ═══════════════ -->
+  <div class="section-label">Середина недели</div>
+  <div class="day-section">
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">День 3–4</span>
+        <span class="day-tag">4 приёма</span>
+      </div>
+      <div class="day-meals">
+
+        <!-- Breakfast: Запеканка -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/zapekanka.jpg"
+            alt="Запеканка"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🍰</span>
+              <span class="meal-type-label">Завтрак</span>
+            </div>
+            <div class="meal-name">Запеканка</div>
+          </div>
+        </div>
+
+        <!-- Snack: Салат с тунцом -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/tuna_salad.jpg"
+            alt="Салат с тунцом"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🥗</span>
+              <span class="meal-type-label">Перекус</span>
+            </div>
+            <div class="meal-name">Салат с тунцом</div>
+          </div>
+        </div>
+
+        <!-- Lunch: Рис + курица -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/chicken_rice.jpg"
+            alt="Рис с курицей"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🍝</span>
+              <span class="meal-type-label">Обед</span>
+            </div>
+            <div class="meal-name">Рис + курица</div>
+          </div>
+        </div>
+
+        <!-- Dinner: Креветки + овощи -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/shrimp_veg.jpg"
+            alt="Креветки с овощами"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🐟</span>
+              <span class="meal-type-label">Ужин</span>
+            </div>
+            <div class="meal-name">Креветки + овощи</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ДЕНЬ 5–7 ═══════════════ -->
+  <div class="section-label">Конец недели</div>
+  <div class="day-section">
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">День 5–7</span>
+        <span class="day-tag">4 приёма</span>
+      </div>
+      <div class="day-meals">
+
+        <!-- Breakfast: Творожные кексы -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/muffins.jpg"
+            alt="Творожные кексы"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🍰</span>
+              <span class="meal-type-label">Завтрак</span>
+            </div>
+            <div class="meal-name">Творожные кексы</div>
+          </div>
+        </div>
+
+        <!-- Snack: Овощи + яйцо -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/veg_egg.jpg"
+            alt="Овощи с яйцом"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🥗</span>
+              <span class="meal-type-label">Перекус</span>
+            </div>
+            <div class="meal-name">Овощи + яйцо</div>
+          </div>
+        </div>
+
+        <!-- Lunch: Паста с курицей -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/chicken_pasta.jpg"
+            alt="Паста с курицей"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🍝</span>
+              <span class="meal-type-label">Обед</span>
+            </div>
+            <div class="meal-name">Паста с курицей</div>
+          </div>
+        </div>
+
+        <!-- Dinner: Рыбный боул -->
+        <div class="meal-card">
+          <img
+            class="meal-img"
+            src="images/fish_bowl.jpg"
+            alt="Рыбный боул"
+            loading="lazy"
+          >
+          <div class="meal-body">
+            <div class="meal-type-row">
+              <span>🐟</span>
+              <span class="meal-type-label">Ужин</span>
+            </div>
+            <div class="meal-name">Рыбный боул</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ КБЖУ ═══════════════ -->
+  <div class="section-label">Нутриенты</div>
+  <div class="card">
+    <div class="card-title">📊 КБЖУ</div>
+    <div class="kbju-grid">
+
+      <div class="kbju-person">
+        <div class="kbju-icon">👩</div>
+        <div class="kbju-cal">1400</div>
+        <div class="kbju-cal-label">ккал / день</div>
+        <div class="kbju-rows">
+          <div class="kbju-row">
+            <span class="kbju-label">Белки</span>
+            <span class="kbju-value">100–120 г</span>
+          </div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:62%"></div></div>
+          <div class="kbju-row" style="margin-top:6px">
+            <span class="kbju-label">Жиры</span>
+            <span class="kbju-value">~45 г</span>
+          </div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:28%"></div></div>
+          <div class="kbju-row" style="margin-top:6px">
+            <span class="kbju-label">Углеводы</span>
+            <span class="kbju-value">~120 г</span>
+          </div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:62%"></div></div>
+        </div>
+      </div>
+
+      <div class="kbju-person">
+        <div class="kbju-icon">👨</div>
+        <div class="kbju-cal">1900</div>
+        <div class="kbju-cal-label">ккал / день</div>
+        <div class="kbju-rows">
+          <div class="kbju-row">
+            <span class="kbju-label">Белки</span>
+            <span class="kbju-value">150–170 г</span>
+          </div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:80%"></div></div>
+          <div class="kbju-row" style="margin-top:6px">
+            <span class="kbju-label">Жиры</span>
+            <span class="kbju-value">~60 г</span>
+          </div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:38%"></div></div>
+          <div class="kbju-row" style="margin-top:6px">
+            <span class="kbju-label">Углеводы</span>
+            <span class="kbju-value">~180 г</span>
+          </div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ СПИСОК ПРОДУКТОВ ═══════════════ -->
+  <div class="section-label">Закупка</div>
+  <div class="card">
+    <div class="card-title">🛒 Список продуктов</div>
+    <div class="shopping-grid">
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">творог 2.5 кг</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">курица 1.5 кг</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">рыба 1.5 кг</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">креветки 1 кг</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">яйца 20 шт</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">тунец 2 банки</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">макароны 600 г</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">рис 400 г</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">мука 200 г</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">овощи ~2 кг</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">йогурт 700 г</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">молоко 700 мл</span>
+      </div>
+      <div class="shop-item">
+        <div class="shop-check"></div>
+        <span class="shop-text">сахар 70 г</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>© 2024 · Персональный план питания</div>
+    <div class="footer-line" style="color:#D4A882">Составлен с заботой о вашем здоровье ✦</div>
+  </div>
+
+</div>
+</body>
+</html>

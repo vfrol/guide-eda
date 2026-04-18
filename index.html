@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планировщик питания — 7 дней</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Планировщик питания</h1>
+        <p class="app-sub">7 дней · 4 приёма · Контейнерная система</p>
+      </div>
+      <div class="gender-toggle" role="group" aria-label="Выбор пола">
+        <button class="gender-btn" data-gender="female" title="Женский — 1400 ккал">👩</button>
+        <button class="gender-btn" data-gender="male"   title="Мужской — 1900 ккал">👨</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard"></div>
+
+  <!-- DAY TABS -->
+  <div class="day-tabs-wrap">
+    <div id="day-tabs" class="day-tabs" role="tablist" aria-label="День недели"></div>
+  </div>
+
+  <!-- MEALS -->
+  <section class="section">
+    <h2 class="section-title">🍽 Приёмы пищи</h2>
+    <div id="meals" class="meals-list"></div>
+  </section>
+
+  <!-- VEGETABLES -->
+  <section class="section">
+    <h2 class="section-title">🥦 Выбрать овощи</h2>
+    <div id="vegetables"></div>
+  </section>
+
+  <!-- SHOPPING LIST -->
+  <section class="section">
+    <h2 class="section-title">🛒 Список продуктов</h2>
+    <div id="shopping"></div>
+  </section>
+
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
